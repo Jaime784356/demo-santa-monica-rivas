@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- Propuesta de diseño: quitar al publicar la web definitiva -->
+<title>Clínica Dental Santa Mónica · Dentista en Rivas-Vaciamadrid</title>
+<meta name="description" content="Clínica dental en el C.C. Santa Mónica de Rivas-Vaciamadrid. Primera visita gratuita con radiografías, financiación hasta 18 meses sin intereses, sedación consciente y parking gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1fb5b0; --teal-2:#18a09c; --petrol:#0b5c5f; --deep:#073638; --mist:#e9f7f6; --mist-2:#d3efed;
+  --sand:#f7f3ee; --wood:#c3976a; --line:#dfe9e8; --paper:#fcfdfd;
+  --text:#1b3234; --muted:#5d7476; --white:#fff;
+  --shadow:0 30px 70px -32px rgba(7,54,56,.4);
+  --head:"Jost",system-ui,sans-serif; --sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.hero-grid>*,.book>*,.contact>*,.calm-grid>*,.fin>*{min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);color:var(--deep);line-height:1.08;letter-spacing:-.015em}
+h1,h2{font-weight:400}
+h1 b,h2 b{font-weight:600;color:var(--petrol)}
+h2{font-size:clamp(2.1rem,4.2vw,3.4rem)}
+h3{font-size:1.25rem;font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font:600 .78rem var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-2);margin-bottom:1rem}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.lead{font-size:1.1rem;color:var(--muted);max-width:640px;margin-top:1rem}
+section{padding:110px 0;position:relative}
+@media(max-width:700px){section{padding:80px 0}}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:600 1rem var(--sans);padding:1rem 1.6rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--petrol);color:#fff;box-shadow:0 14px 30px -14px rgba(11,92,95,.8)}
+.btn-primary:hover{background:var(--deep)}
+.btn-teal{background:var(--teal);color:var(--deep)}
+.btn-teal:hover{background:#38c8c3}
+.btn-line{background:#fff;color:var(--deep);border:1.5px solid var(--line)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-wa{background:#22c55e;color:#06290f}
+
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:linear-gradient(90deg,var(--teal),var(--petrol));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== Topbar + nav ===== */
+.topbar{background:var(--deep);color:#a9cfcd;font-size:.84rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+.topbar a{text-decoration:none;color:#fff;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex:none}
+.status.open i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+.status.closed i{background:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.22)}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 10px 30px -18px rgba(7,54,56,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1.5rem}
+.logo{text-decoration:none;font-family:var(--head);line-height:1;color:var(--petrol)}
+.logo strong{display:block;font-size:1.55rem;letter-spacing:-.01em;font-weight:300}
+.logo strong b{font-weight:600}
+.logo strong i{font-style:normal;color:var(--teal)}
+.logo small{display:block;text-align:right;font-size:.86rem;font-weight:400;color:var(--muted);margin-top:.1rem}
+.nav-links{display:flex;gap:1.7rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text);font-weight:500;font-size:.94rem;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+nav .btn{padding:.7rem 1.25rem;font-size:.93rem}
+@media(max-width:980px){.nav-links{display:none}}
+
+/* ===== Hero ===== */
+.hero{padding:70px 0 110px;background:radial-gradient(900px 520px at 85% 0%,var(--mist-2),transparent 65%),linear-gradient(180deg,#fff,var(--mist));overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .95rem;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:600;color:var(--deep)}
+.hero h1{font-size:clamp(2.7rem,5.6vw,4.8rem);margin:1.3rem 0 1.2rem}
+.hero p.sub{font-size:1.16rem;color:var(--muted);max-width:560px}
+.hero-ctas{display:flex;gap:.9rem;margin:2.1rem 0 2.2rem;flex-wrap:wrap}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;max-width:600px}
+@media(max-width:560px){.offers{grid-template-columns:1fr}}
+.offer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;font-size:.88rem;color:var(--muted);line-height:1.35}
+.offer b{display:block;font:600 1.02rem var(--head);color:var(--deep);margin-bottom:.15rem}
+.hero-visual{position:relative;min-height:560px}
+@media(max-width:980px){.hero-visual{min-height:460px}}
+.hv-main{position:absolute;inset:0 18% 0 0;border-radius:200px 200px 28px 28px;overflow:hidden;box-shadow:var(--shadow);background:var(--mist-2)}
+.hv-main img{width:100%;height:100%;object-fit:cover}
+.hv-small{position:absolute;right:0;bottom:8%;width:46%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow);background:var(--mist-2)}
+.hv-small img{width:100%;height:100%;object-fit:cover}
+.hv-circle{position:absolute;right:4%;top:2%;width:150px;height:150px;border-radius:50%;background:var(--teal);color:var(--deep);display:grid;place-items:center;text-align:center;font:500 .95rem/1.15 var(--head);padding:1rem;box-shadow:0 20px 40px -18px rgba(31,181,176,.9);transform:rotate(-8deg)}
+.hv-circle b{display:block;font-size:1.6rem;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.hv-circle{animation:bob 6s ease-in-out infinite}}
+@keyframes bob{50%{transform:rotate(-4deg) translateY(-8px)}}
+
+/* ===== Ventajas ===== */
+.perks{background:var(--deep);color:#cfe7e6;padding:0}
+.perk-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.perk-grid{grid-template-columns:repeat(2,1fr)}}
+.perk{padding:2.2rem 1.6rem;border-left:1px solid rgba(255,255,255,.1)}
+.perk:first-child{border-left:0}
+.perk .ic{width:44px;height:44px;border-radius:12px;background:rgba(31,181,176,.16);color:var(--teal);display:grid;place-items:center;margin-bottom:1rem}
+.perk b{display:block;font:500 1.15rem var(--head);color:#fff;margin-bottom:.3rem}
+.perk span{font-size:.92rem;line-height:1.45}
+
+/* ===== Tratamientos ===== */
+.treat-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.filters button{font:600 .88rem var(--sans);padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;gap:.75rem;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+.tcard.hide{display:none}
+.tcard .ic{width:48px;height:48px;border-radius:14px;background:var(--mist);color:var(--petrol);display:grid;place-items:center}
+.tcard.feat{background:linear-gradient(160deg,var(--petrol),var(--deep));color:#cfe7e6;border:0}
+.tcard.feat h3{color:#fff}
+.tcard.feat .ic{background:rgba(31,181,176,.2);color:var(--teal)}
+.tcard p{font-size:.95rem;color:var(--muted);flex:1}
+.tcard.feat p{color:#b9dcda}
+.tcard .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-2)}
+.tcard.feat .tag{color:var(--teal)}
+.tcard a{font-weight:700;font-size:.93rem;text-decoration:none;color:var(--petrol)}
+.tcard.feat a{color:var(--teal)}
+.tcard a:hover{text-decoration:underline}
+
+/* ===== Sedación ===== */
+.calm{background:var(--sand)}
+.calm-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:900px){.calm-grid{grid-template-columns:1fr;gap:2.5rem}}
+.calm-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--mist-2);max-height:620px;width:100%}
+.calm-img img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;margin:1.8rem 0 2rem;display:grid;gap:.9rem}
+.checks li{display:flex;gap:.8rem;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--deep);font-weight:700;display:grid;place-items:center;font-size:.85rem;margin-top:.1rem}
+.checks b{color:var(--deep)}
+
+/* ===== La clínica ===== */
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem;margin-top:3rem}
+.gallery figure{position:relative;border-radius:22px;overflow:hidden;background:var(--mist-2)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:.35rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--deep)}
+@media(max-width:800px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.gallery figure:first-child{grid-row:auto;grid-column:span 2}}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.1rem}
+@media(max-width:900px){.values{grid-template-columns:1fr}}
+.value{background:var(--mist);border-radius:22px;padding:1.6rem}
+.value h3{margin-bottom:.4rem;font-size:1.15rem}
+.value p{color:var(--muted);font-size:.95rem}
+.coem{display:flex;align-items:center;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.2rem 1.4rem;margin-top:1.1rem;flex-wrap:wrap}
+.coem img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+.coem p{flex:1;min-width:240px;color:var(--muted);font-size:.95rem}
+.coem b{color:var(--deep)}
+
+/* ===== Primera visita + financiación ===== */
+.visit{background:linear-gradient(180deg,var(--mist),#fff)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.8rem;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font:300 3rem/1 var(--head);color:var(--teal);display:block;margin-bottom:1rem}
+.step h3{margin-bottom:.4rem}
+.step p{color:var(--muted);font-size:.95rem}
+.step .free{display:inline-block;margin-top:.9rem;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--mist);color:var(--petrol);padding:.3rem .7rem;border-radius:999px}
+.fin{margin-top:1.1rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;background:var(--deep);color:#cfe7e6;border-radius:28px;padding:2.4rem}
+@media(max-width:900px){.fin{grid-template-columns:1fr;padding:1.8rem}}
+.fin h3{color:#fff;font-size:1.7rem;font-weight:400}
+.fin h3 b{font-weight:600;color:var(--teal)}
+.fin p{margin-top:.6rem;color:#a9cfcd}
+.calc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.5rem}
+.calc label{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.calc label output{font:600 1.1rem var(--head);color:#fff}
+.calc input[type=range]{width:100%;margin:1rem 0 1.3rem;accent-color:var(--teal)}
+.calc .res{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.calc .res b{font:600 2.6rem/1 var(--head);color:var(--teal)}
+.calc small{display:block;margin-top:.7rem;color:#88b3b1;font-size:.8rem}
+
+/* ===== Reserva ===== */
+.book{display:grid;grid-template-columns:1.35fr .9fr;gap:1.4rem;margin-top:3rem;align-items:start}
+@media(max-width:980px){.book{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:1.9rem}
+.bstep{margin-bottom:1.9rem}
+.bstep>b{display:flex;align-items:center;gap:.6rem;font:600 1.05rem var(--head);color:var(--deep);margin-bottom:.9rem}
+.bstep>b i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--mist);color:var(--petrol);display:grid;place-items:center;font-size:.82rem}
+.chips,.days,.slots{display:flex;flex-wrap:wrap;gap:.55rem}
+.days{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin}
+.chip{font:600 .9rem var(--sans);padding:.65rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--text);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.chip small{display:block;font-weight:500;font-size:.75rem;color:var(--muted)}
+.chip:hover:not(:disabled){border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.chip[aria-pressed="true"] small{color:#b9dcda}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days .chip{flex:none;text-align:center;min-width:72px;text-transform:capitalize}
+.days .chip strong{display:block;font:600 1.35rem/1.2 var(--head)}
+.slot-group{margin-bottom:.9rem}
+.slot-group>small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.empty{color:var(--muted);font-size:.93rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+.fields label{display:flex;flex-direction:column;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.fields .full{grid-column:1/-1}
+.fields input,.fields textarea{font:500 1rem var(--sans);padding:.8rem .95rem;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--text);resize:vertical}
+.fields input:focus,.fields textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+.bk{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.bk-head{background:var(--deep);color:#cfe7e6;padding:1.5rem 1.6rem}
+.bk-head b{display:block;font:600 1.2rem var(--head);color:#fff}
+.bk-head small{color:#a9cfcd}
+.prog{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;margin-top:1rem}
+.prog-bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin-top:.4rem;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:25%;background:var(--teal);border-radius:6px;transition:width .3s}
+.bk-body,.done-box{padding:1.5rem 1.6rem}
+.chk{list-style:none;display:grid;gap:.7rem;margin-bottom:1.3rem}
+.chk li{display:grid;grid-template-columns:24px 70px 1fr;gap:.5rem;align-items:center;font-size:.9rem}
+.chk .ok{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);color:transparent;display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.chk li.done .ok{background:var(--teal);border-color:var(--teal);color:var(--deep)}
+.chk .lbl{font-weight:700;color:var(--muted)}
+.chk .val{color:var(--deep);font-weight:600}
+.consent{display:flex;gap:.6rem;font-size:.82rem;color:var(--muted);margin-bottom:1rem;align-items:flex-start}
+.consent input{margin-top:.25rem;accent-color:var(--petrol)}
+#sendBtn{width:100%}
+#sendBtn.pending{background:#e3eceb;color:#7b9294;box-shadow:none}
+.err{color:#c2410c;font-size:.86rem;font-weight:600;min-height:1.2em;margin-top:.6rem}
+.trust{display:grid;gap:.4rem;font-size:.84rem;color:var(--muted);margin-top:.6rem}
+.trust a{font-weight:700;color:var(--petrol)}
+.done-box{text-align:center;display:grid;gap:.9rem;justify-items:center}
+.done-box[hidden],.bk-body[hidden]{display:none}
+.big-ok{width:64px;height:64px;border-radius:50%;background:var(--mist);color:var(--petrol);display:grid;place-items:center}
+.done-box p{color:var(--muted);font-size:.95rem}
+
+/* ===== Opiniones ===== */
+.reviews{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;background:var(--mist);border-radius:28px;padding:2.4rem}
+.reviews h3{font-size:1.6rem;font-weight:400}
+.reviews h3 b{font-weight:600}
+.reviews p{color:var(--muted);margin-top:.4rem;max-width:560px}
+
+/* ===== FAQ ===== */
+.faq{max-width:820px;margin:3rem auto 0;display:grid;gap:.8rem}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.4rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font:500 1.08rem var(--head);color:var(--deep)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal-2);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:.7rem;color:var(--muted)}
+
+/* ===== Contacto ===== */
+.contact-sec{background:var(--sand)}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.2rem;margin-top:3rem}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+.hours table{width:100%;border-collapse:collapse;margin-top:1rem}
+.hours td{padding:.65rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours td:last-child{text-align:right;font-weight:600;color:var(--deep)}
+.hours tr.closed td:last-child{color:#a1b1b2;font-weight:500}
+.hours tr.today td{color:var(--petrol);font-weight:700}
+.hours tr.today td:first-child::after{content:" · hoy";font-weight:500;font-size:.8rem;color:var(--teal-2)}
+.next{margin-top:1rem;font-size:.92rem;color:var(--muted)}
+.next b{color:var(--deep)}
+.rows{display:grid;gap:1rem;margin:1rem 0 1.3rem}
+.row{display:flex;gap:.9rem;align-items:flex-start}
+.row .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mist);color:var(--petrol);display:grid;place-items:center}
+.row b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row a,.row span.v{text-decoration:none;font-weight:600;color:var(--deep)}
+.row a:hover{color:var(--petrol);text-decoration:underline}
+.map{border-radius:18px;overflow:hidden;height:260px;background:var(--mist)}
+.map iframe{width:100%;height:100%;border:0}
+.social{display:flex;gap:.6rem;margin-top:1.1rem}
+.social a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:.88rem;background:#fff}
+
+/* ===== CTA final + footer ===== */
+.cta{background:var(--deep);color:#cfe7e6;text-align:center;overflow:hidden}
+.cta h2{color:#fff}
+.cta h2 b{color:var(--teal)}
+.cta .btns{display:flex;gap:.9rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.cta::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--petrol);right:-160px;top:-200px;opacity:.6}
+.cta::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--teal);left:-120px;bottom:-170px;opacity:.25}
+footer{background:#05292b;color:#86aeac;font-size:.85rem;padding:1.6rem 0 6rem}
+@media(min-width:760px){footer{padding-bottom:1.6rem}}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:#cfe7e6;text-decoration:none}
+.mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:.6rem;padding:.75rem 4vw calc(.75rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.mobile-cta .btn{flex:1;padding:.85rem}
+.mobile-cta.show{transform:none}
+@media(max-width:760px){.mobile-cta{display:flex}}
+
+/* ===== Animación al entrar ===== */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="status js-status"><i></i>Consultando horario…</span>
+    <span>C.C. Santa Mónica, local 18 · Rivas-Vaciamadrid · <a class="js-tel" href="#"></a></span>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Clínica Dental Santa Mónica, inicio">
+      <strong><b>santa</b><i>·</i>mónica</strong><small>clínica dental</small>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tratamientos">Tratamientos</a></li>
+      <li><a href="#clinica">La clínica</a></li>
+      <li><a href="#primera-visita">Primera visita</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Horario y contacto</a></li>
+    </ul>
+    <a href="#reserva" class="btn btn-primary">Pedir cita</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill"><span class="status js-status"><i></i>…</span></span>
+      <h1>Odontología de calidad <b>para todas las edades</b>, en Rivas.</h1>
+      <p class="sub">Un equipo de odontólogos especializados, con trato cercano y amable. No somos una franquicia: aquí siempre te atiende la misma clínica, con los mejores materiales y la última tecnología.</p>
+      <div class="hero-ctas">
+        <a href="#reserva" class="btn btn-primary">Pedir mi primera visita gratis →</a>
+        <a href="#tratamientos" class="btn btn-line">Ver tratamientos</a>
+      </div>
+      <div class="offers">
+        <div class="offer"><b>Primera visita gratis</b>Con ortopantomografía y radiografías intraorales</div>
+        <div class="offer"><b>18 meses sin intereses</b>Financiación de tus tratamientos</div>
+        <div class="offer"><b>Parking gratuito</b>Dentro del Centro Comercial</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-main"><img data-img="foto%20entrada.JPG" alt="Recepción de la Clínica Dental Santa Mónica" fetchpriority="high"></div>
+      <div class="hv-small"><img data-img="gabinete%20nuevo.jpg" alt="Gabinete dental de la clínica" loading="lazy"></div>
+      <div class="hv-circle"><span><b>Gratis</b>primera visita y radiografías</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="perks" aria-label="Por qué elegirnos">
+  <div class="wrap perk-grid">
+    <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><b>Diagnóstico sin compromiso</b><span>Te explicamos tu caso y te damos el presupuesto, sin compromiso.</span></div>
+    <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 3 7 3 7 3v6c0 5-7 9-7 9s-7-4-7-9V6s3 0 7-3z"/></svg></span><b>Sedación consciente</b><span>Para que el miedo al dentista no te impida cuidarte.</span></div>
+    <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H16"/></svg></span><b>Espacio cardioprotegido</b><span>Contamos con desfibrilador en la clínica.</span></div>
+    <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M7 6l1-2h8l1 2"/></svg></span><b>Escáner y cámara intraoral</b><span>Ves tu boca en pantalla y tomamos medidas sin pastas.</span></div>
+  </div>
+</section>
+
+<section id="tratamientos">
+  <div class="wrap">
+    <div class="treat-head reveal">
+      <div>
+        <span class="eyebrow">Tratamientos</span>
+        <h2>Cubrimos <b>todas las especialidades</b>.</h2>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar tratamientos">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="estetica" aria-pressed="false">Estética y ortodoncia</button>
+        <button type="button" data-f="repara" aria-pressed="false">Recuperar dientes</button>
+        <button type="button" data-f="salud" aria-pressed="false">Salud y dolor</button>
+        <button type="button" data-f="ninos" aria-pressed="false">Niños</button>
+      </div>
+    </div>
+    <div class="tgrid" id="tgrid">
+      <article class="tcard feat reveal" data-cat="repara">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 6H8z"/><path d="M9 9v3h6V9M10 12l-.5 3h5l-.5-3M10.5 15l.5 6h2l.5-6"/></svg></span>
+        <span class="tag">Más solicitado</span>
+        <h3>Implantología</h3>
+        <p>Restaura la salud de tu boca y mejora tu calidad de vida reponiendo los dientes que faltan con implantes y coronas fijas.</p>
+        <a href="#reserva" data-pick="Implantes">Pedir valoración gratuita →</a>
+      </article>
+      <article class="tcard feat reveal" data-cat="estetica">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c3 6 15 6 18 0"/><path d="M5 10.5c2 4 12 4 14 0" opacity=".5"/></svg></span>
+        <span class="tag">Sin brackets</span>
+        <h3>Ortodoncia invisible</h3>
+        <p>Consigue la sonrisa de tus sueños y olvídate de los brackets con alineadores transparentes, cómodos y casi imperceptibles.</p>
+        <a href="#reserva" data-pick="Ortodoncia invisible">Pedir valoración gratuita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="estetica">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></span>
+        <h3>Estética dental</h3>
+        <p>Muestra tu mejor sonrisa con blanqueamientos dentales y tratamientos estéticos a tu medida.</p>
+        <a href="#reserva" data-pick="Estética dental">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="ninos">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></span>
+        <h3>Odontología infantil</h3>
+        <p>El cuidado dental de los más pequeños en las mejores manos, con revisiones y prevención desde los primeros dientes.</p>
+        <a href="#reserva" data-pick="Odontología infantil">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="salud">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-2-6-2-7 1-1 4 1 8 2 12 .5 2 2 2 2.5 0L11 13h2l1.5 5c.5 2 2 2 2.5 0 1-4 3-8 2-12-1-3-5-3-7-1z"/></svg></span>
+        <h3>Odontología conservadora</h3>
+        <p>Empastes, revisiones y limpiezas para tratar la caries a tiempo y conservar tus dientes naturales.</p>
+        <a href="#reserva" data-pick="Revisión / limpieza">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="repara">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c0-4 3-7 8-7s8 3 8 7"/><path d="M6 14v3M10 14v4M14 14v4M18 14v3"/></svg></span>
+        <h3>Prótesis dental</h3>
+        <p>Prótesis fijas y removibles para devolverte una mordida cómoda, funcional y natural.</p>
+        <a href="#reserva" data-pick="Implantes">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="salud">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-2-6-2-7 1-1 4 1 8 2 12 .5 2 2 2 2.5 0L11 13h2l1.5 5c.5 2 2 2 2.5 0 1-4 3-8 2-12-1-3-5-3-7-1z"/><path d="M12 7v6"/></svg></span>
+        <h3>Endodoncia</h3>
+        <p>Tratamiento de conductos para salvar un diente dañado o infectado y quitar el dolor.</p>
+        <a href="#reserva" data-pick="Urgencia / dolor">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="salud">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-3 15-3 18 0"/><path d="M6 10v5M10 9v7M14 9v7M18 10v5"/></svg></span>
+        <h3>Periodoncia y encías</h3>
+        <p>Diagnóstico y tratamiento de encías inflamadas o que sangran, para frenar la enfermedad periodontal.</p>
+        <a href="#reserva" data-pick="Revisión / limpieza">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="salud">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 15h8M9 9.5l1.5 1M15 9.5l-1.5 1"/></svg></span>
+        <h3>Dolor orofacial y bruxismo</h3>
+        <p>Si aprietas los dientes o te duele la mandíbula, estudiamos la causa y te protegemos con férulas a medida.</p>
+        <a href="#reserva" data-pick="Urgencia / dolor">Pedir cita →</a>
+      </article>
+      <article class="tcard reveal" data-cat="repara">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18" opacity=".35"/><path d="M12 5c-2-2-6-2-7 1-1 4 1 8 2 12 .5 2 2 2 2.5 0L11 13h2l1.5 5c.5 2 2 2 2.5 0 1-4 3-8 2-12-1-3-5-3-7-1z"/></svg></span>
+        <h3>Cirugía oral</h3>
+        <p>Extracciones, muelas del juicio y cirugía previa a implantes, con la opción de sedación consciente.</p>
+        <a href="#reserva" data-pick="Primera visita">Pedir cita →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="calm" id="sedacion">
+  <div class="wrap calm-grid">
+    <div class="calm-img reveal"><img data-img="entrada%20despacho.jpg" alt="Sala de espera luminosa de la clínica" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">¿Miedo al dentista?</span>
+      <h2>Tú eres <b>nuestra prioridad</b>.</h2>
+      <p class="lead">Sabemos que a mucha gente le cuesta sentarse en el sillón. Por eso trabajamos sin prisas, te explicamos cada paso y, si lo necesitas, te ofrecemos sedación consciente.</p>
+      <ul class="checks">
+        <li><span><b>Sedación consciente</b>: estarás relajado durante el tratamiento, sin anestesia general.</span></li>
+        <li><span><b>Te lo enseñamos en pantalla</b>: con la cámara intraoral ves lo mismo que el dentista.</span></li>
+        <li><span><b>Higiene y seguridad rigurosas</b>: cumplimos estrictamente las medidas de esterilización y somos espacio cardioprotegido.</span></li>
+      </ul>
+      <a href="#reserva" class="btn btn-primary">Pedir una primera visita tranquila</a>
+    </div>
+  </div>
+</section>
+
+<section id="clinica">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">La clínica</span>
+      <h2>Una clínica de barrio, <b>no una franquicia</b>.</h2>
+      <p class="lead">Clínica Dental Santa Mónica nace con el objetivo de ofrecer una odontología de calidad, con los mejores materiales, la última tecnología y al mejor precio. Estamos en el Centro Comercial Santa Mónica, con parking gratuito.</p>
+    </div>
+    <div class="gallery reveal">
+      <figure><img data-img="gabinete%20nuevo.jpg" alt="Gabinete con sillón dental nuevo" loading="lazy"><figcaption>Gabinete nuevo</figcaption></figure>
+      <figure><img data-img="entrada.jpg" alt="Entrada de la clínica" loading="lazy"><figcaption>Entrada</figcaption></figure>
+      <figure><img data-img="gab5.jpg" alt="Gabinete de tratamiento" loading="lazy"><figcaption>Gabinetes luminosos</figcaption></figure>
+      <figure><img data-img="foto%20fachada%20instagram.jpg" alt="Fachada de la clínica en el C.C. Santa Mónica" loading="lazy"><figcaption>C.C. Santa Mónica, local 18</figcaption></figure>
+      <figure><img data-img="foto%20entrada.JPG" alt="Recepción" loading="lazy"><figcaption>Recepción</figcaption></figure>
+    </div>
+    <div class="values">
+      <div class="value reveal"><h3>Trato cercano y amable</h3><p>Nuestra prioridad es darte la mejor atención bucodental y que te sientas como en casa en cada visita.</p></div>
+      <div class="value reveal"><h3>Materiales de referencia</h3><p>Técnicas avanzadas y materiales de alta calidad, referencia en el mercado, para que el resultado dure.</p></div>
+      <div class="value reveal"><h3>Tecnología digital</h3><p>Escáner intraoral y cámara intraoral: diagnósticos más precisos y medidas sin pastas incómodas.</p></div>
+    </div>
+    <div class="coem reveal">
+      <img data-img="buenas%20practicas.jpg" alt="Distintivo de clínica adherida a la Guía de Buenas Prácticas del COEM" loading="lazy">
+      <p><b>Clínica adherida a la Guía de Buenas Prácticas del COEM</b> (n.º 121), el Ilustre Colegio Oficial de Odontólogos y Estomatólogos de la I Región. Responsable sanitario: Dr. Fernando Lledó Ruiz, colegiado n.º 28010147.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="primera-visita">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Primera visita</span>
+      <h2>Empezar <b>no te cuesta nada</b>.</h2>
+      <p class="lead">La primera visita es gratuita, igual que la ortopantomografía y las radiografías intraorales. Sales sabiendo qué necesitas y cuánto cuesta.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Pides cita</h3><p>Online en un minuto o por teléfono. Eliges el día y la hora que mejor te vengan.</p></div>
+      <div class="step reveal"><h3>Exploración completa</h3><p>Revisamos tu boca, hacemos las radiografías necesarias y escuchamos lo que te preocupa.</p><span class="free">Radiografías gratis</span></div>
+      <div class="step reveal"><h3>Diagnóstico y presupuesto</h3><p>Te explicamos las opciones con su precio, por escrito y sin compromiso. Tú decides cuándo empezar.</p><span class="free">Sin compromiso</span></div>
+    </div>
+    <div class="fin reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--teal)">Financiación</span>
+        <h3>Paga tu tratamiento en <b>hasta 18 meses sin intereses</b>.</h3>
+        <p>Calcula una cuota orientativa. Te daremos las condiciones exactas junto con tu presupuesto.</p>
+      </div>
+      <div class="calc">
+        <label for="amount">Importe del tratamiento <output id="amountOut">1.500 €</output></label>
+        <input type="range" id="amount" min="300" max="6000" step="100" value="1500">
+        <label for="months">Plazo <output id="monthsOut">18 meses</output></label>
+        <input type="range" id="months" min="3" max="18" step="3" value="18">
+        <div class="res"><b id="fee">83 €</b><span>al mes · 0 % de interés</span></div>
+        <small>Cálculo orientativo. La financiación está sujeta a la aprobación de la entidad financiera.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserva">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Cita online</span>
+      <h2>Elige día y hora <b>en un minuto</b>.</h2>
+      <p class="lead">Solo verás las horas en que la clínica está abierta. Envía la solicitud y te llamamos para confirmarla.</p>
+    </div>
+    <div class="book">
+      <form class="card reveal" id="bookForm" novalidate>
+        <div class="bstep">
+          <b><i>1</i> ¿Qué necesitas?</b>
+          <div class="chips" id="types">
+            <button type="button" class="chip" data-type="Primera visita" data-min="30" aria-pressed="true">Primera visita<small>Gratuita</small></button>
+            <button type="button" class="chip" data-type="Implantes" data-min="45" aria-pressed="false">Implantes<small>Valoración</small></button>
+            <button type="button" class="chip" data-type="Ortodoncia invisible" data-min="45" aria-pressed="false">Ortodoncia invisible<small>Valoración</small></button>
+            <button type="button" class="chip" data-type="Estética dental" data-min="30" aria-pressed="false">Estética<small>Blanqueamiento</small></button>
+            <button type="button" class="chip" data-type="Odontología infantil" data-min="30" aria-pressed="false">Niños<small>Revisión infantil</small></button>
+            <button type="button" class="chip" data-type="Revisión / limpieza" data-min="30" aria-pressed="false">Revisión / limpieza<small>Ya soy paciente</small></button>
+            <button type="button" class="chip" data-type="Urgencia / dolor" data-min="30" aria-pressed="false">Urgencia<small>Tengo dolor</small></button>
+          </div>
+        </div>
+        <div class="bstep">
+          <b><i>2</i> Elige el día</b>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="bstep">
+          <b><i>3</i> Elige la hora</b>
+          <div id="slots"><p class="empty">Primero elige un día.</p></div>
+        </div>
+        <div class="bstep" style="margin-bottom:0">
+          <b><i>4</i> Tus datos</b>
+          <div class="fields">
+            <label>Nombre y apellidos<input id="fName" autocomplete="name" required></label>
+            <label>Teléfono<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label class="full">Comentario (opcional)<textarea id="fNote" rows="2" placeholder="¿Algo que debamos saber? Por ejemplo, si prefieres sedación."></textarea></label>
+          </div>
+        </div>
+      </form>
+
+      <aside class="bk" aria-live="polite">
+        <div class="bk-head">
+          <b>Tu solicitud de cita</b><small>Te llamamos para confirmarla</small>
+          <div class="prog"><span id="progTxt">Paso 2 de 4</span><span id="progPct">25%</span></div>
+          <div class="prog-bar"><i id="progBar"></i></div>
+        </div>
+        <div class="bk-body" id="bkForm">
+          <ul class="chk">
+            <li id="cType" class="done"><span class="ok">✓</span><span class="lbl">Motivo</span><span class="val" id="sType"></span></li>
+            <li id="cDay"><span class="ok">✓</span><span class="lbl">Día</span><span class="val" id="sDay"></span></li>
+            <li id="cTime"><span class="ok">✓</span><span class="lbl">Hora</span><span class="val" id="sTime"></span></li>
+            <li id="cData"><span class="ok">✓</span><span class="lbl">Datos</span><span class="val" id="sData"></span></li>
+          </ul>
+          <label class="consent"><input type="checkbox" id="fConsent"> <span>Acepto que la clínica use mis datos únicamente para gestionar esta cita, según su <a href="#" onclick="return false">política de privacidad</a>.</span></label>
+          <button type="button" class="btn btn-primary pending" id="sendBtn"><span id="sendTxt">Completa los pasos para enviar</span></button>
+          <p class="err" id="err" role="alert"></p>
+          <div class="trust">
+            <span>🔒 Sin registros ni pagos por adelantado</span>
+            <span>✓ La cita queda reservada cuando te la confirmamos</span>
+            <span>📞 ¿Prefieres llamar? <a class="js-tel" href="#"></a></span>
+          </div>
+        </div>
+        <div class="done-box" id="bkDone" hidden>
+          <div class="big-ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h3>¡Solicitud preparada!</h3>
+          <p id="doneTxt">Se ha abierto tu correo con el mensaje listo. Envíalo y te llamaremos para confirmar la cita.</p>
+          <a class="btn btn-primary" id="reopenBtn" href="#" target="_blank" rel="noopener">Abrir de nuevo</a>
+          <button type="button" class="btn btn-line" id="newBtn">Pedir otra cita</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-label="Opiniones">
+  <div class="wrap">
+    <div class="reviews reveal">
+      <div>
+        <span class="eyebrow">Opiniones</span>
+        <h3>Lo que dicen <b>nuestros pacientes</b></h3>
+        <p>Lee las opiniones verificadas de pacientes de la clínica en Doctoralia.</p>
+      </div>
+      <a class="btn btn-line" href="https://www.doctoralia.es/clinicas/clinica-dental-santa-monica" target="_blank" rel="noopener">Ver opiniones en Doctoralia →</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos <b>tus dudas</b>.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿De verdad la primera visita es gratis?</summary><p>Sí. La primera visita es gratuita, igual que la ortopantomografía y las radiografías intraorales. Te damos el diagnóstico y el presupuesto sin compromiso.</p></details>
+      <details class="reveal"><summary>¿Puedo financiar el tratamiento?</summary><p>Sí, financiamos hasta 18 meses sin intereses. Te explicamos las condiciones junto con el presupuesto.</p></details>
+      <details class="reveal"><summary>Me da mucho miedo el dentista. ¿Qué podéis hacer?</summary><p>Disponemos de servicio de sedación consciente para superar el miedo al dentista. Coméntalo al pedir cita y lo preparamos.</p></details>
+      <details class="reveal"><summary>¿Atendéis a niños?</summary><p>Sí, hacemos odontología infantil. Atendemos a toda la familia, de todas las edades.</p></details>
+      <details class="reveal"><summary>¿Dónde puedo aparcar?</summary><p>Estamos en el Centro Comercial Santa Mónica (local 18, Calle Aloe 14), que tiene parking gratuito.</p></details>
+      <details class="reveal"><summary>¿La reserva online es definitiva?</summary><p>Es una solicitud. La cita queda reservada cuando la clínica te la confirma por teléfono, normalmente en poco tiempo dentro del horario de apertura.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contacto">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Horario y contacto</span>
+      <h2>Te esperamos en <b>Rivas-Vaciamadrid</b>.</h2>
+    </div>
+    <div class="contact">
+      <div class="card hours reveal">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:1rem">Horario <span class="status js-status" style="font:600 .85rem var(--sans)"><i></i></span></h3>
+        <table id="hoursTable"></table>
+        <p class="next" id="nextChange"></p>
+      </div>
+      <div class="card reveal">
+        <h3>Contacto</h3>
+        <div class="rows">
+          <div class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Dirección</b><a class="js-maps" href="#" target="_blank" rel="noopener">C.C. Santa Mónica, local 18 · Calle Aloe 14, 28522 Rivas-Vaciamadrid</a><br><small style="color:var(--muted)">Parking gratuito en el Centro Comercial</small></div></div>
+          <div class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Teléfonos</b><a class="js-tel" href="#"></a> · <a class="js-tel2" href="#"></a></div></div>
+          <div class="row"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Email</b><a class="js-mail" href="#"></a></div></div>
+          <div class="row js-wa-row"><span class="ic">💬</span><div><b>WhatsApp</b><a class="js-wa" href="#" target="_blank" rel="noopener">Escríbenos</a></div></div>
+        </div>
+        <div class="map"><iframe id="map" title="Mapa de la clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="social">
+          <a href="https://instagram.com/dentalsantamonica/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com/clinicadentalstamonica/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal" style="position:relative;z-index:1">
+    <h2>Tu primera visita <b>es gratis</b>.</h2>
+    <p class="lead" style="margin-inline:auto;color:#a9cfcd">Con radiografías, diagnóstico y presupuesto sin compromiso. Pide cita en un minuto.</p>
+    <div class="btns">
+      <a href="#reserva" class="btn btn-teal">Pedir cita</a>
+      <a class="btn btn-ghost js-tel" href="#"></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Clínica Dental Santa Mónica · Rivas-Vaciamadrid · Propuesta de diseño</span>
+    <span><a href="#" onclick="return false">Aviso legal</a> · <a href="#" onclick="return false">Privacidad</a> · <a href="#" onclick="return false">Cookies</a></span>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn-line js-tel-ico" href="#">📞 Llamar</a>
+  <a href="#reserva" class="btn btn-primary">Pedir cita</a>
+</div>
+
+<script>
+// ===== Configuración de la clínica =====
+const CONFIG = {
+  nombre: "Clínica Dental Santa Mónica",
+  telefono: "912 530 692",
+  telefono2: "637 416 100",
+  email: "cdentalsantamonica@gmail.com",
+  whatsapp: "",            // Solo dígitos con prefijo, p. ej. "34637416100", si ese móvil tiene WhatsApp. Vacío: la reserva se envía por email.
+  direccion: "Calle Aloe 14, 28522 Rivas-Vaciamadrid",
+  // Fotos reales de la web actual (copiarlas al hosting nuevo al publicar)
+  fotos: "https://impro.usercontent.one/appid/oneComWsb/domain/dentalsantamonica.com/media/dentalsantamonica.com/onewebmedia/",
+  // 0=domingo ... 6=sábado. Tramos [apertura, cierre] "HH:MM"
+  horario: {
+    1:[["10:00","14:00"],["16:00","20:00"]],
+    2:[["10:00","14:00"],["16:00","20:00"]],
+    3:[["10:00","14:00"],["16:00","20:00"]],
+    4:[["10:00","14:00"],["16:00","20:00"]],
+    5:[["09:00","17:30"]]
+  },
+  festivos: [],            // fechas cerradas "AAAA-MM-DD"
+  paso: 30,                // minutos entre horas de inicio
+  diasVista: 14,           // días laborables que se muestran
+  antelacion: 60           // minutos mínimos de antelación para reservar hoy
+};
+
+const $ = id => document.getElementById(id);
+const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
+const fmt = m => String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const hh = s => s.replace(/^0/,"");
+const DOW = ["dom","lun","mar","mié","jue","vie","sáb"];
+const MON = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const LONG = d => d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const rangesFor = d => CONFIG.festivos.includes(iso(d)) ? null : CONFIG.horario[d.getDay()];
+const telHref = t => "tel:+34" + t.replace(/\D/g,"");
+
+// ===== Fotos y datos de contacto =====
+(function(){
+  document.querySelectorAll("img[data-img]").forEach(img => {
+    img.src = CONFIG.fotos + img.dataset.img;
+    img.onerror = () => { img.style.visibility = "hidden"; };   // si falla, queda el fondo de color
+  });
+  document.querySelectorAll(".js-tel").forEach(a => { a.textContent = CONFIG.telefono; a.href = telHref(CONFIG.telefono); });
+  document.querySelectorAll(".js-tel2").forEach(a => { a.textContent = CONFIG.telefono2; a.href = telHref(CONFIG.telefono2); });
+  document.querySelectorAll(".js-tel-ico").forEach(a => a.href = telHref(CONFIG.telefono));
+  document.querySelectorAll(".js-mail").forEach(a => { a.textContent = CONFIG.email; a.href = "mailto:" + CONFIG.email; });
+  const q = encodeURIComponent("Clínica Dental Santa Mónica, " + CONFIG.direccion);
+  document.querySelectorAll(".js-maps").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=" + q);
+  $("map").src = "https://www.google.com/maps?q=" + q + "&output=embed";
+  document.querySelectorAll(".js-wa").forEach(a => {
+    if (CONFIG.whatsapp) a.href = "https://wa.me/" + CONFIG.whatsapp; else a.closest(".js-wa-row").remove();
+  });
+  $("year").textContent = new Date().getFullYear();
+})();
+
+// ===== Horario en vivo =====
+function renderHours(){
+  const now = new Date(), today = now.getDay(), t = now.getHours()*60+now.getMinutes();
+  const table = $("hoursTable"); table.innerHTML = "";
+  [1,2,3,4,5,6,0].forEach(d => {
+    const tr = document.createElement("tr"), r = CONFIG.horario[d];
+    if (!r) tr.classList.add("closed");
+    if (d === today) tr.classList.add("today");
+    tr.innerHTML = "<td></td><td></td>";
+    tr.cells[0].textContent = DIAS[d];
+    tr.cells[1].textContent = r ? r.map(([a,b]) => hh(a)+" – "+hh(b)).join(" · ") : "Cerrado";
+    table.appendChild(tr);
+  });
+  const cur = (rangesFor(now)||[]).find(([a,b]) => t>=toMin(a) && t<toMin(b));
+  let badge, detail;
+  if (cur) {
+    badge = toMin(cur[1]) - t <= 30 ? "Cierra pronto" : "Abierto ahora";
+    detail = `Abierto · <b>cierra a las ${hh(cur[1])}</b>`;
+  } else {
+    let next = null;
+    for (let i = 0; i < 15 && !next; i++) {
+      const day = new Date(now); day.setDate(now.getDate()+i);
+      const r = (rangesFor(day)||[]).find(([a]) => i > 0 || toMin(a) > t);
+      if (r) next = { i, d: day.getDay(), h: hh(r[0]) };
+    }
+    badge = "Cerrado ahora";
+    const cuando = !next ? "" : next.i === 0 ? "hoy" : next.i === 1 ? "mañana" : "el " + DIAS[next.d].toLowerCase();
+    detail = next ? `Cerrado · <b>abre ${cuando} a las ${next.h}</b>` : "Cerrado";
+  }
+  document.querySelectorAll(".js-status").forEach(el => {
+    el.className = "status js-status " + (cur ? "open" : "closed");
+    el.innerHTML = "<i></i>" + badge;
+  });
+  $("nextChange").innerHTML = detail;
+  const top = document.querySelector(".topbar .js-status");
+  if (top) top.innerHTML = "<i></i>" + detail.replace(/<\/?b>/g,"");
+}
+renderHours(); setInterval(renderHours, 60000);
+
+// ===== Filtro de tratamientos =====
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("filters").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.querySelectorAll("#tgrid .tcard").forEach(c => {
+    c.classList.toggle("hide", b.dataset.f !== "all" && c.dataset.cat !== b.dataset.f);
+    c.classList.add("in");
+  });
+});
+
+// ===== Calculadora de financiación =====
+(function(){
+  const a = $("amount"), m = $("months"), eur = n => n.toLocaleString("es-ES") + " €";
+  const set = () => {
+    $("amountOut").textContent = eur(+a.value);
+    $("monthsOut").textContent = m.value + " meses";
+    $("fee").textContent = eur(Math.ceil(a.value / m.value));
+  };
+  a.addEventListener("input", set); m.addEventListener("input", set); set();
+})();
+
+// ===== Reserva online =====
+const state = { type:"Primera visita", dur:30, day:null, time:null };
+function setPressed(box, btn){ box.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b===btn ? "true":"false")); }
+
+function renderDays(){
+  const box = $("days"); box.innerHTML = "";
+  const base = new Date(); base.setHours(0,0,0,0);
+  for (let i=0, shown=0; shown<CONFIG.diasVista && i<60; i++){
+    const day = new Date(base); day.setDate(base.getDate()+i);
+    if (!rangesFor(day)) continue;
+    if (i===0 && !slotsFor(day).some(s => !s.past)) continue;
+    shown++;
+    const b = document.createElement("button");
+    b.type="button"; b.className="chip"; b.setAttribute("aria-pressed", state.day && day.getTime()===state.day.getTime() ? "true":"false");
+    b.innerHTML = `${i===0?"Hoy":i===1?"Mañana":DOW[day.getDay()]}<strong>${day.getDate()}</strong><small>${MON[day.getMonth()]}</small>`;
+    b.onclick = () => { state.day=day; state.time=null; setPressed(box,b); renderSlots(); update(); };
+    box.appendChild(b);
+  }
+}
+function slotsFor(day){
+  const now = new Date(), isToday = day.toDateString()===now.toDateString();
+  const limit = now.getHours()*60+now.getMinutes()+CONFIG.antelacion, out = [];
+  (rangesFor(day)||[]).forEach(([a,b]) => {
+    for (let m=toMin(a); m+state.dur<=toMin(b); m+=CONFIG.paso) out.push({ m, past: isToday && m<limit });
+  });
+  return out;
+}
+function renderSlots(){
+  const box = $("slots"); box.innerHTML = "";
+  if (!state.day){ box.innerHTML = '<p class="empty">Primero elige un día.</p>'; return; }
+  const all = slotsFor(state.day);
+  [["Mañana", s => s.m < 14*60], ["Tarde", s => s.m >= 14*60]].forEach(([label, test]) => {
+    const list = all.filter(test); if (!list.length) return;
+    const g = document.createElement("div"); g.className = "slot-group";
+    g.innerHTML = `<small>${label}</small><div class="slots"></div>`;
+    list.forEach(s => {
+      const btn = document.createElement("button");
+      btn.type="button"; btn.className="chip"; btn.textContent=fmt(s.m); btn.disabled = s.past;
+      btn.setAttribute("aria-pressed", state.time===fmt(s.m) ? "true":"false");
+      btn.onclick = () => { state.time=fmt(s.m); setPressed(box,btn); update(); };
+      g.lastChild.appendChild(btn);
+    });
+    box.appendChild(g);
+  });
+}
+const fields = () => ({ name:$("fName").value.trim(), phone:$("fPhone").value.trim(), note:$("fNote").value.trim() });
+function buildMsg(){
+  const f = fields();
+  return `Hola, me gustaría pedir cita en ${CONFIG.nombre}.\n\n` +
+    `Motivo: ${state.type}\nDía: ${state.day ? cap(LONG(state.day)) : "—"}\nHora: ${state.time || "—"}\n` +
+    `Nombre: ${f.name || "—"}\nTeléfono: ${f.phone || "—"}` + (f.note ? `\nComentario: ${f.note}` : "") +
+    `\n\n¿Me confirmáis si hay disponibilidad? Gracias.`;
+}
+function update(){
+  const f = fields(), dataOk = !!f.name && f.phone.replace(/\D/g,"").length >= 9;
+  $("sType").textContent = state.type;
+  $("sDay").textContent = state.day ? cap(LONG(state.day)) : "Elige un día";
+  $("sTime").textContent = state.time ? `${state.time} h` : "Elige una hora";
+  $("sData").textContent = dataOk ? `${f.name} · ${f.phone}` : "Nombre y teléfono";
+  $("cDay").classList.toggle("done", !!state.day);
+  $("cTime").classList.toggle("done", !!state.time);
+  $("cData").classList.toggle("done", dataOk);
+  const done = 1 + !!state.day + !!state.time + dataOk;
+  $("progBar").style.width = done*25 + "%"; $("progPct").textContent = done*25 + "%";
+  $("progTxt").textContent = done === 4 ? "Todo listo" : `Paso ${done+1} de 4`;
+  const ready = done === 4 && $("fConsent").checked;
+  $("sendBtn").classList.toggle("pending", !ready);
+  const via = CONFIG.whatsapp ? "por WhatsApp" : "por email";
+  $("sendTxt").textContent = ready ? `Enviar solicitud ${via}` : done === 4 ? "Acepta la privacidad para enviar" : "Completa los pasos para enviar";
+  $("err").textContent = "";
+}
+function pickType(name){
+  const b = [...$("types").querySelectorAll(".chip")].find(x => x.dataset.type === name); if (!b) return;
+  state.type = b.dataset.type; state.dur = +b.dataset.min; setPressed($("types"), b);
+  state.time = null; renderDays(); renderSlots(); update();
+}
+["fName","fPhone","fNote"].forEach(id => $(id).addEventListener("input", update));
+$("fConsent").addEventListener("change", update);
+$("types").querySelectorAll(".chip").forEach(b => b.onclick = () => pickType(b.dataset.type));
+document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => pickType(a.dataset.pick)));
+$("sendBtn").onclick = () => {
+  const f = fields(), miss = [];
+  if (!state.day) miss.push("el día"); if (!state.time) miss.push("la hora");
+  if (!f.name) miss.push("tu nombre"); if (f.phone.replace(/\D/g,"").length<9) miss.push("un teléfono válido");
+  if (!$("fConsent").checked) miss.push("aceptar la política de privacidad");
+  if (miss.length){ $("err").textContent = "Falta: " + miss.join(", ") + "."; return; }
+  let url;
+  if (CONFIG.whatsapp){
+    url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMsg())}`;
+    window.open(url, "_blank", "noopener");
+    $("doneTxt").textContent = "Se ha abierto WhatsApp con tu mensaje listo. Envíalo y te confirmaremos la cita.";
+  } else {
+    url = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Solicitud de cita: " + state.type)}&body=${encodeURIComponent(buildMsg())}`;
+    location.href = url;
+  }
+  $("reopenBtn").href = url; $("bkForm").hidden = true; $("bkDone").hidden = false;
+  $("progTxt").textContent = "Solicitud preparada";
+};
+$("newBtn").onclick = () => {
+  state.day = null; state.time = null; $("fNote").value = ""; $("fConsent").checked = false;
+  renderDays(); renderSlots(); $("bkDone").hidden = true; $("bkForm").hidden = false; update();
+  $("reserva").scrollIntoView({behavior:"smooth"});
+};
+renderDays(); renderSlots(); update();
+
+// ===== Scroll: barra de progreso, menú, CTA móvil, animaciones =====
+(function(){
+  const nav = $("nav"), mob = $("mobileCta"), prog = $("progress");
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    nav.classList.toggle("scrolled", y > 10);
+    const r = $("reserva").getBoundingClientRect();
+    mob.classList.toggle("show", y > vh*.8 && (r.top > vh || r.bottom < 0));
+    prog.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - vh)})`;
+  }
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, { passive:true });
+  addEventListener("resize", frame); frame();
+
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) so.observe(s); });
+
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll(".reveal").forEach(el => ro.observe(el));
+})();
+</script>
+</body>
+</html>
